@@ -1,0 +1,223 @@
+:root {
+  --primary-color: #818cf8; /* A lighter indigo for better contrast */
+  --primary-hover: #a5b4fc;
+  --success-color: #4ade80; /* Bright Green */
+  --page-background: #0f172a; /* Deep dark blue */
+  --card-background: #1e293b; /* Slightly lighter card */
+  --header-background: #0f172a; /* Match page background for a seamless look */
+  --input-background: #334155;  /* Slate color for text areas */
+  --text-color: #e2e8f0; /* Light gray for text */
+  --muted-text-color: #94a3b8;
+  --border-color: #475569;
+  --border-focus-color: var(--primary-color);
+  --font-sans: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--page-background);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease-out forwards;
+  overflow: hidden;
+  padding: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header {
+  text-align: center;
+  padding: 2rem 2.5rem;
+  background-color: var(--header-background);
+  border-bottom: 1px solid var(--border-color);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #f8fafc; /* Brighter white for heading */
+}
+
+header p {
+  margin-top: 0.5rem;
+  color: var(--muted-text-color);
+  font-size: 1.1rem;
+}
+
+.main-content {
+  padding: 2.5rem;
+}
+
+.transliterate-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.io-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 350px;
+}
+
+.io-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--muted-text-color);
+}
+
+select {
+  flex-grow: 1;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  background-color: var(--input-background);
+  color: var(--text-color);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.text-area {
+  flex-grow: 1;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-background);
+  color: var(--text-color);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.text-area::placeholder {
+  color: var(--muted-text-color);
+}
+
+.text-area:focus {
+  outline: none;
+  border-color: var(--border-focus-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent);
+}
+
+.output-area {
+  overflow-y: auto;
+}
+
+.swap-button {
+  background-color: var(--primary-color);
+  color: #0f172a;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.2s, transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  flex-shrink: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.swap-button:hover {
+  background-color: var(--primary-hover);
+  transform: rotate(180deg) scale(1.1);
+}
+
+/* DELETE the old .copy-button styles and REPLACE with this block */
+
+.copy-button {
+  margin-left: auto;
+  display: grid; /* Use grid to layer content */
+  place-items: center;
+  position: relative;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-background);
+  color: var(--muted-text-color);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  padding: 0.5rem 1rem; /* Adjust padding if needed */
+  overflow: hidden;
+}
+
+.copy-button .copy-content {
+  /* Place both spans in the same grid cell */
+  grid-column: 1;
+  grid-row: 1;
+  /* Basic styling for the content */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.2s ease-in-out, color 0.2s, border-color 0.2s;
+}
+
+/* Hide the "Copied" state by default */
+.copy-button .copy-content.success {
+  opacity: 0;
+}
+
+.copy-button:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* --- Styles for the "Copied" state --- */
+
+.copy-button.copied {
+  border-color: var(--success-color);
+  background-color: var(--success-color);
+  color: #fff; /* White text for success state */
+}
+
+/* Show the "Copied" content */
+.copy-button.copied .copy-content.success {
+  opacity: 1;
+}
+
+/* Hide the "Copy" content */
+.copy-button.copied .copy-content.default {
+  opacity: 0;
+}
+
+@media (max-width: 850px) {
+  .transliterate-container { flex-direction: column; gap: 0; }
+  .swap-button { margin: 1rem 0; transform: rotate(90deg); }
+  .swap-button:hover { transform: rotate(270deg) scale(1.1); }
+}
